@@ -1,0 +1,22 @@
+server:
+  port: 8082
+
+spring:
+  cloud:
+    gateway:
+        routes:
+          - id: userservice
+            uri: lb://ECOMMERCEUSERS
+            predicates:
+              - Path=/users/**  # Try this specific segment match
+
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8767/eureka/
